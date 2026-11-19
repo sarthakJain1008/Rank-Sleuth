@@ -7,7 +7,8 @@ from database.base import Base
 from database.connection import engine
 
 # Import all models so SQLAlchemy can discover tables before create_all()
-import database.models.user  # noqa: F401
+import database.models.user                 # noqa: F401
+import database.models.password_reset_token # noqa: F401
 
 # Import all route modules
 from backend.auth.routes import router as auth_router

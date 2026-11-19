@@ -15,6 +15,15 @@ class LoginRequest(BaseModel):
     password: str
 
 
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str
+
+
 # ── Response Schemas (what the API returns) ──────────────────────────────────
 
 class TokenResponse(BaseModel):
@@ -30,3 +39,7 @@ class UserResponse(BaseModel):
 
     class Config:
         from_attributes = True  # lets Pydantic read from ORM objects
+
+
+class MessageResponse(BaseModel):
+    message: str
