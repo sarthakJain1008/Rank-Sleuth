@@ -11,10 +11,10 @@ RankSleuth is a web application that tracks a site's Google rank and its mention
 | Phase | Description | Status |
 |-------|-------------|--------|
 | **Phase 1** | Auth system — Login, Register, Forgot/Reset Password | ✅ Complete |
-| **Phase 2** | Site management + Google Search Console integration | 🔜 Next |
-| **Phase 3** | Rank tracking + AI mention monitoring | 🔜 Planned |
-| **Phase 4** | Drop detection + cause diagnosis engine | 🔜 Planned |
-| **Phase 5** | Dashboard UI + alerts + reports | 🔜 Planned |
+| **Phase 2** | Site & Keyword Management, Rank Snapshots & Dashboard | ✅ Complete |
+| **Phase 3** | Automated Rank tracking scheduler + AI mention monitoring | 🔜 Next |
+| **Phase 4** | Drop detection + cause diagnosis engine (CUSUM, STL, CausalImpact) | 🔜 Planned |
+| **Phase 5** | Alerts & Notifications + PDF report generation | 🔜 Planned |
 
 ---
 
@@ -22,9 +22,9 @@ RankSleuth is a web application that tracks a site's Google rank and its mention
 
 | Layer | Technology |
 |-------|------------|
-| **Backend** | FastAPI (Python 3.11+) |
-| **Auth** | JWT (python-jose) + bcrypt (passlib) |
-| **Database** | SQLite (dev) / PostgreSQL (prod) via SQLAlchemy |
+| **Backend** | FastAPI (Python 3.9+) |
+| **Auth** | JWT (python-jose) + bcrypt |
+| **Database** | SQLite (dev) / PostgreSQL (prod) via SQLAlchemy 2.0 |
 | **Frontend** | React 18 + React Router v6 |
 | **HTTP Client** | Axios |
 
@@ -44,13 +44,12 @@ pip install -r requirements.txt
 
 # 3. Set up environment variables
 cp .env.example .env
-# Edit .env and set a strong SECRET_KEY
 
 # 4. Run the server
 uvicorn main:app --reload --port 8000
 ```
 
-API docs at: http://localhost:8000/docs
+API docs: http://localhost:8000/docs
 
 ### Frontend
 
@@ -60,19 +59,38 @@ npm install
 npm start
 ```
 
-App at: http://localhost:3000
+App: http://localhost:3000
 
 ---
 
-## 🔐 Auth API Endpoints
+## 🔐 API Endpoints
 
+### Authentication
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | `POST` | `/auth/register` | Create a new account |
-| `POST` | `/auth/login` | Sign in, receive JWT token |
-| `GET`  | `/auth/me` | Get current user (requires Bearer token) |
-| `POST` | `/auth/forgot-password` | Request a password-reset token |
-| `POST` | `/auth/reset-password` | Set a new password using the reset token |
+| `POST` | `/auth/login` | Sign in, receive JWT Bearer token |
+| `GET`  | `/auth/me` | Current user profile |
+| `POST` | `/auth/forgot-password` | Request password-reset token |
+| `POST` | `/auth/reset-password` | Set new password with token |
+
+### Tracked Sites (Phase 2)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET`  | `/sites` | List user's active tracked sites |
+| `POST` | `/sites` | Add a new website domain to track |
+| `GET`  | `/sites/{id}` | Get site details |
+| `PUT`  | `/sites/{id}` | Update site label or settings |
+| `DELETE` | `/sites/{id}` | Remove a tracked site |
+
+### Keywords & Snapshots (Phase 2)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET`  | `/sites/{site_id}/keywords` | List all tracked keywords for a site |
+| `POST` | `/sites/{site_id}/keywords` | Add a keyword to monitor |
+| `DELETE` | `/sites/{site_id}/keywords/{id}` | Delete a tracked keyword |
+| `POST` | `/sites/{site_id}/keywords/{id}/snapshots` | Record rank snapshot (position, impressions, clicks) |
+| `GET`  | `/sites/{site_id}/keywords/{id}/history` | Get ranking history over time |
 
 ---
 

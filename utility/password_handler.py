@@ -1,14 +1,19 @@
-from passlib.context import CryptContext
-
-# bcrypt is the industry-standard algorithm for password hashing.
-_pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+import bcrypt
 
 
 def hash_password(plain_password: str) -> str:
     """Returns a bcrypt hash of the given plain-text password."""
-    return _pwd_context.hash(plain_password)
+    # Bcrypt supports at most 72 bytes
+    pwd_bytes = plain_password.encode("utf-8")[:72]
+    salt = bcrypt.gensalt()
+    return bcrypt.hashpw(pwd_bytes, salt).decode("utf-8")
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Returns True if plain_password matches the stored hash, False otherwise."""
-    return _pwd_context.verify(plain_password, hashed_password)
+    try:
+        pwd_bytes = plain_password.encode("utf-8")[:72]
+        hash_bytes = hashed_password.encode("utf-8")
+        return bcrypt.checkpw(pwd_bytes, hash_bytes)
+    except Exception:
+        return False

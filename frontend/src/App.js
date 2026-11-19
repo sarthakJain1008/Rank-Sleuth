@@ -7,6 +7,8 @@ import RegisterPage from './pages/RegisterPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import DashboardPage from './pages/DashboardPage';
+import SitesPage from './pages/SitesPage';
+import SiteDetailPage from './pages/SiteDetailPage';
 import './styles.css';
 
 export default function App() {
@@ -15,10 +17,10 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           {/* Public routes */}
-          <Route path="/login"            element={<LoginPage />} />
-          <Route path="/register"         element={<RegisterPage />} />
-          <Route path="/forgot-password"  element={<ForgotPasswordPage />} />
-          <Route path="/reset-password"   element={<ResetPasswordPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
 
           {/* Protected routes */}
           <Route
@@ -26,6 +28,22 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <DashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/sites"
+            element={
+              <ProtectedRoute>
+                <SitesPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/sites/:siteId"
+            element={
+              <ProtectedRoute>
+                <SiteDetailPage />
               </ProtectedRoute>
             }
           />
