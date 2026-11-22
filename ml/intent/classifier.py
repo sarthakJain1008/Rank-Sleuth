@@ -148,7 +148,8 @@ class IntentClassifier:
                 C=1.0,
                 max_iter=1000,
                 solver="lbfgs",
-                multi_class="multinomial",
+                # multi_class removed in scikit-learn 1.5 — lbfgs handles
+                # multiclass natively via softmax (was multinomial by default)
                 class_weight="balanced",
                 random_state=42,
             )),

@@ -202,10 +202,10 @@ def generate_opportunity_dataset(n_samples: int = 2000) -> pd.DataFrame:
                     rng.uniform(0.1, 2, n_samples)))
     clicks = (impressions * ctr / 100).astype(int)
     position_trend = rng.normal(0, 5, n_samples)   # negative = improving
-    content_length = rng.randint(100, 5000, n_samples)
+    content_length = rng.integers(100, 5000, n_samples)  # numpy Generator uses .integers not .randint
     backlinks = rng.lognormal(mean=3, sigma=2, size=n_samples).clip(0, 10000).astype(int)
     page_speed_score = rng.uniform(20, 100, n_samples)
-    keyword_length = rng.randint(1, 8, n_samples)
+    keyword_length = rng.integers(1, 8, n_samples)  # numpy Generator uses .integers not .randint
 
     # Opportunity label heuristic:
     # True when: position 4-25, volume > 500, difficulty < 60, trend improving or stable
