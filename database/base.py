@@ -1,5 +1,6 @@
-from sqlalchemy.orm import declarative_base
+from sqlalchemy.orm import DeclarativeBase
 
-# Single shared Base that all ORM models will inherit from.
-# This lets SQLAlchemy discover every table for migrations and create_all().
-Base = declarative_base()
+
+class Base(DeclarativeBase):
+    """Single shared declarative base for all ORM models."""
+    pass

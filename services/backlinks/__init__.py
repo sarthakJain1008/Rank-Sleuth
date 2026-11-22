@@ -1,0 +1,1 @@
+"""Backlink fetching — stub implementation."""

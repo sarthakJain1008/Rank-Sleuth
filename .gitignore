@@ -1,38 +1,72 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
+*.pyo
+*.pyd
 *.so
-.Python
-env/
-venv/
-.venv/
-ENV/
-build/
-dist/
+*.egg
 *.egg-info/
+dist/
+build/
+*.whl
 
-# Database
-*.db
-*.sqlite3
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
 
-# Environment — NEVER commit real secrets
+# Environment variables – NEVER commit real secrets
 .env
 .env.local
+.env.*.local
 
-# IDE
+# IDE / Editor
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# Node / Frontend
-node_modules/
-frontend/dist/
-frontend/.cache/
-npm-debug.log*
+.DS_Store
+Thumbs.db
 
 # Testing
+.pytest_cache/
 .coverage
 htmlcov/
-.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+logs/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Alembic
+alembic/versions/*.pyc
+
+# Node / frontend
+node_modules/
+frontend/build/
+frontend/.next/
+frontend/dist/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Docker
+.docker/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Misc
+*.bak
+*.tmp
+.cache/
