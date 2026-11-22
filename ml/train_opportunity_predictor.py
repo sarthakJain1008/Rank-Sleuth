@@ -194,7 +194,7 @@ def main():
         verbose=50,         # ← prints every 50th boosting round
     )
     print(f"\n  Final XGBoost training time : {time.time()-t_final:.2f}s")
-    print(f"  Best iteration              : {final_xgb.best_iteration}")
+    print(f"  Trees trained               : {final_xgb.get_booster().num_boosted_rounds()} (all rounds — no early stopping)")
 
     # -------------------------------------------------------------------------
     section("STEP 5 — PARAMETER COUNT")
