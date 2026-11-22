@@ -254,7 +254,10 @@ def main():
         verbose=50,
     )
     print(f"\n  Training time       : {time.time()-t_final:.2f}s")
-    print(f"  Best iteration      : {final_xgb.best_iteration}")
+    # best_iteration is only set when early_stopping_rounds is used;
+    # we trained all 300 rounds so report n_estimators directly.
+    actual_trees = final_xgb.get_booster().num_boosted_rounds()
+    print(f"  Trees trained       : {actual_trees} (all rounds — no early stopping)")
 
     # -------------------------------------------------------------------------
     section("STEP 7 — PARAMETER COUNT")
