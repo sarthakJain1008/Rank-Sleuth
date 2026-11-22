@@ -7,10 +7,16 @@ from database.base import Base
 from database.connection import engine
 
 # Import all models so SQLAlchemy can discover tables before create_all()
-import database.models.user  # noqa: F401
+import database.models.user                  # noqa: F401
+import database.models.password_reset_token  # noqa: F401
+import database.models.site                  # noqa: F401
+import database.models.keyword               # noqa: F401
+import database.models.rank_snapshot         # noqa: F401
 
 # Import all route modules
 from backend.auth.routes import router as auth_router
+from backend.sites.routes import router as sites_router
+from backend.keywords.routes import router as keywords_router
 
 load_dotenv()
 
@@ -39,6 +45,8 @@ app.add_middleware(
 
 # ── Register Routers ──────────────────────────────────────────────────────────
 app.include_router(auth_router)
+app.include_router(sites_router)
+app.include_router(keywords_router)
 
 
 # ── Health Check ─────────────────────────────────────────────────────────────

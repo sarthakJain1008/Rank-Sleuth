@@ -1,4 +1,4 @@
-# Python
+# ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *.pyo
@@ -24,6 +24,7 @@ ENV/
 # IDE / Editor
 .vscode/
 .idea/
+.vscode/
 *.swp
 *.swo
 .DS_Store

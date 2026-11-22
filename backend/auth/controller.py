@@ -1,5 +1,13 @@
 from sqlalchemy.orm import Session
-from backend.auth.schema import RegisterRequest, LoginRequest, TokenResponse, UserResponse
+from backend.auth.schema import (
+    RegisterRequest,
+    LoginRequest,
+    TokenResponse,
+    UserResponse,
+    ForgotPasswordRequest,
+    ResetPasswordRequest,
+    MessageResponse,
+)
 from backend.auth.service import AuthService
 
 
@@ -20,3 +28,13 @@ def login_controller(data: LoginRequest, db: Session) -> TokenResponse:
     """
     service = AuthService(db)
     return service.login(data)
+
+
+def forgot_password_controller(data: ForgotPasswordRequest, db: Session) -> MessageResponse:
+    service = AuthService(db)
+    return service.forgot_password(data)
+
+
+def reset_password_controller(data: ResetPasswordRequest, db: Session) -> MessageResponse:
+    service = AuthService(db)
+    return service.reset_password(data)
